@@ -2,30 +2,18 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Namaz Takip</title>
 
     <!-- PWA & Mobil Ana Ekran Uygulama Ayarları -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0f19">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Namaz Takip">
-    <meta name="theme-color" content="#0b0f19">
-
-    <!-- Gönderdiğiniz Hilal ve Yıldız Görselinin Birebir Vektörel Hali -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%23ffffff'/><path d='M 390 120 C 330 80 250 85 190 125 C 100 185 70 305 130 395 C 190 485 310 515 400 455 C 330 490 230 460 180 380 C 130 300 150 190 230 140 C 280 110 340 100 390 120 Z' fill='%23f59e0b' stroke='%23000000' stroke-width='24' stroke-linejoin='round'/><path d='M 390 120 C 330 80 250 85 190 125 C 100 185 70 305 130 395 C 190 485 310 515 400 455 C 330 490 230 460 180 380 C 130 300 150 190 230 140 C 280 110 340 100 390 120 Z' fill='%23fbbf24'/><polygon points='380,140 405,210 480,210 420,255 445,325 380,285 315,325 340,255 280,210 355,210' fill='%23fbbf24' stroke='%23000000' stroke-width='20' stroke-linejoin='round'/><polygon points='380,140 405,210 480,210 420,255 445,325 380,285 315,325 340,255 280,210 355,210' fill='%23f59e0b'/></svg>#v6">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%23ffffff'/><path d='M 390 120 C 330 80 250 85 190 125 C 100 185 70 305 130 395 C 190 485 310 515 400 455 C 330 490 230 460 180 380 C 130 300 150 190 230 140 C 280 110 340 100 390 120 Z' fill='%23fbbf24' stroke='%23000000' stroke-width='24' stroke-linejoin='round'/><polygon points='380,140 405,210 480,210 420,255 445,325 380,285 315,325 340,255 280,210 355,210' fill='%23fbbf24' stroke='%23000000' stroke-width='20' stroke-linejoin='round'/></svg>#v6">
-
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="data:application/manifest+json;utf8,{
-        %22name%22:%22Namaz%20Takip%22,
-        %22short_name%22:%22Namaz%20Takip%22,
-        %22start_url%22:%22./?v=6%22,
-        %22display%22:%22standalone%22,
-        %22background_color%22:%22%230b0f19%22,
-        %22theme_color%22:%22%230b0f19%22,
-        %22icons%22:[{%22src%22:%22data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%23ffffff'/><path d='M 390 120 C 330 80 250 85 190 125 C 100 185 70 305 130 395 C 190 485 310 515 400 455 Z' fill='%23fbbf24' stroke='%23000000' stroke-width='24'/></svg>%22,%22sizes%22:%22512x512%22,%22type%22:%22image/svg+xml%22}]
-    }">
+    <link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="icon-192.png?v=3">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -37,6 +25,8 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             user-select: none;
             -webkit-user-select: none;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
         }
         .app-card {
             background-color: #111827;
@@ -50,7 +40,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen pb-8">
+<body class="min-h-screen">
 
     <!-- Üst Bar -->
     <header class="app-card sticky top-0 z-50 px-4 py-3 shadow-md border-b border-gray-800">
@@ -305,6 +295,13 @@
 
         // İlk Yükleme
         renderUI();
+
+        // Çevrimdışı PWA Service Worker Kaydı
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     </script>
 </body>
 </html>
